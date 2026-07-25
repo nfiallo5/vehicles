@@ -113,6 +113,17 @@ def assign_vehicles(
     seed (e.g. derived from the episode key) when generating training data,
     so tie-breaking varies across episodes without sacrificing
     reproducibility -- the same seed always gives the same result.
+
+    The same `seed` also controls which truck the *inter-truck* tie-break
+    favors (see the "randomize truck order" block below): without it, the
+    DP always prefers to fill the lowest-indexed truck first, so CAMION_1
+    soaks up far more vehicles than its capacity alone would justify --
+    confirmed empirically at ~79% of labels across 34.8k episodes even
+    though truck capacities are drawn i.i.d. and no truck is bigger on
+    average. That's a target a downstream classifier cannot learn from
+    features like `clase`/`canton`/capacities, since it depends only on
+    caller-supplied truck order, not on anything about the problem
+    instance -- passing a seed spreads it evenly across CAMION_1..N instead.
     """
     start = time.perf_counter()
     deadline = start + time_budget_s
@@ -121,6 +132,7 @@ def assign_vehicles(
 
     n = len(vehicles)
     n_trucks = len(truck_capacities)
+    rng = random.Random(seed) if seed is not None else None
 
     if n == 0 or n_trucks == 0:
         return LabelResult(
@@ -158,7 +170,23 @@ def assign_vehicles(
         return scaled.numerator
 
     cu_scaled = [_scale(f) for f in cu_fracs]
-    cap_scaled = [_scale(f) for f in cap_fracs]
+    cap_scaled_by_truck = [_scale(f) for f in cap_fracs]
+
+    # --- Randomize which physical truck the DP tie-break favors. -----------
+    # `solve()` below processes trucks in order and, on ties in
+    # (total_loaded, total_cu), keeps the first assignment found -- which is
+    # the one that packed the earliest-processed truck fullest (see
+    # `enumerate_loadouts`, which tries the largest loadout for the current
+    # truck first). Left in caller order, truck index 0 always wins that
+    # tie-break. Solving over a seeded permutation of truck order instead --
+    # then mapping positions back to the caller's original indices below --
+    # keeps the exact same optimal (n_loaded, cu_utilized): which physical
+    # truck is processed first can't change what's feasible, only which
+    # tied-optimal assignment is returned.
+    truck_order = list(range(n_trucks))
+    if rng is not None:
+        rng.shuffle(truck_order)
+    cap_scaled = [cap_scaled_by_truck[i] for i in truck_order]
 
     # --- Exact DP over (truck_index, remaining_counts_per_class). ----------
     memo: dict[tuple[int, tuple[int, ...]], tuple[int, int, list[tuple[int, ...]]]] = {}
@@ -218,10 +246,9 @@ def assign_vehicles(
     # Deterministic (sorted by uid) by default; seeded shuffle when `seed` is
     # given -- see docstring. Either way, order is fixed before popping, so
     # results are reproducible for a given call.
-    if seed is None:
+    if rng is None:
         queues = {c: sorted(by_class[c], key=lambda v: v.uid) for c in classes}
     else:
-        rng = random.Random(seed)
         queues = {}
         for c in classes:
             shuffled = sorted(by_class[c], key=lambda v: v.uid)  # stable base order first
@@ -229,7 +256,8 @@ def assign_vehicles(
             queues[c] = shuffled
     result_assign: dict[str, str] = {}
     truck_loads_scaled = [0] * n_trucks
-    for truck_idx, loadout in enumerate(per_truck_loadouts):
+    for pos, loadout in enumerate(per_truck_loadouts):
+        truck_idx = truck_order[pos]  # map back to the caller's original truck index
         for ci, x in enumerate(loadout):
             for _ in range(x):
                 v = queues[classes[ci]].pop(0)
