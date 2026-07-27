@@ -1,0 +1,55 @@
+{
+  "model": "logreg",
+  "fit_seconds": 17.349479242999223,
+  "accuracy": 0.6979815969130305,
+  "f1_macro": 0.4494878996836379,
+  "labels": [
+    "CAMION_1",
+    "CAMION_2",
+    "CAMION_3",
+    "CAMION_4",
+    "SIN_CAMION"
+  ],
+  "confusion_matrix": [
+    [
+      61125,
+      12777,
+      3306,
+      1103,
+      6106
+    ],
+    [
+      2385,
+      7948,
+      3454,
+      967,
+      801
+    ],
+    [
+      82,
+      371,
+      1897,
+      624,
+      25
+    ],
+    [
+      0,
+      9,
+      23,
+      240,
+      0
+    ],
+    [
+      276,
+      144,
+      87,
+      20,
+      4038
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n    CAMION_1       0.96      0.72      0.82     84417\n    CAMION_2       0.37      0.51      0.43     15555\n    CAMION_3       0.22      0.63      0.32      2999\n    CAMION_4       0.08      0.88      0.15       272\n  SIN_CAMION       0.37      0.88      0.52      4565\n\n    accuracy                           0.70    107808\n   macro avg       0.40      0.73      0.45    107808\nweighted avg       0.83      0.70      0.74    107808\n",
+  "n_train": 426872,
+  "n_test": 107808,
+  "test_size": 0.2,
+  "random_state": 42
+}

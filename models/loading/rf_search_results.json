@@ -1,0 +1,61 @@
+{
+  "model": "rf",
+  "n_candidates": 12,
+  "n_splits": 5,
+  "search_seconds": 5643.564641785,
+  "best_params": {
+    "clf__max_depth": 47,
+    "clf__max_features": "log2",
+    "clf__min_samples_leaf": 1,
+    "clf__n_estimators": 107
+  },
+  "best_cv_f1_macro": 0.5009394488769671,
+  "test_accuracy": 0.7616410655981003,
+  "test_f1_macro": 0.4986275484838658,
+  "labels": [
+    "CAMION_1",
+    "CAMION_2",
+    "CAMION_3",
+    "CAMION_4",
+    "SIN_CAMION"
+  ],
+  "confusion_matrix": [
+    [
+      68567,
+      9528,
+      1621,
+      277,
+      4424
+    ],
+    [
+      4744,
+      8169,
+      1943,
+      228,
+      471
+    ],
+    [
+      458,
+      899,
+      1466,
+      165,
+      11
+    ],
+    [
+      33,
+      31,
+      88,
+      120,
+      0
+    ],
+    [
+      473,
+      210,
+      89,
+      4,
+      3789
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n    CAMION_1       0.92      0.81      0.86     84417\n    CAMION_2       0.43      0.53      0.48     15555\n    CAMION_3       0.28      0.49      0.36      2999\n    CAMION_4       0.15      0.44      0.23       272\n  SIN_CAMION       0.44      0.83      0.57      4565\n\n    accuracy                           0.76    107808\n   macro avg       0.45      0.62      0.50    107808\nweighted avg       0.81      0.76      0.78    107808\n",
+  "random_state": 42
+}
