@@ -1,2 +1,4 @@
 data/clean/*.csv filter=lfs diff=lfs merge=lfs -text
 data/raw/*.csv filter=lfs diff=lfs merge=lfs -text
+artifacts/rf/*.joblib filter=lfs diff=lfs merge=lfs -text
+artifacts/logreg/*.joblib filter=lfs diff=lfs merge=lfs -text

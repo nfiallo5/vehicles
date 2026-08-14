@@ -1,0 +1,308 @@
+{
+  "generated": "2026-08-13 23:47 UTC",
+  "model": "rf",
+  "episodes_dir": "/home/nfiallo/vehicles/data/episodes",
+  "split_strategy": "time",
+  "episodes_dropped_non_optimal": 0,
+  "splits": [
+    {
+      "name": "train",
+      "n_episodes": 29278,
+      "n_rows": 444051,
+      "n_deferred_rows": 18903,
+      "deferred_pct": 4.2569,
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    {
+      "name": "val",
+      "n_episodes": 4030,
+      "n_rows": 66399,
+      "n_deferred_rows": 2750,
+      "deferred_pct": 4.1416,
+      "years": [
+        2025
+      ]
+    },
+    {
+      "name": "test",
+      "n_episodes": 1531,
+      "n_rows": 24230,
+      "n_deferred_rows": 1000,
+      "deferred_pct": 4.1271,
+      "years": [
+        2026
+      ]
+    }
+  ],
+  "canonical_label_counts": {
+    "train": {
+      "0": 18903,
+      "1": 137974,
+      "2": 114570,
+      "3": 102288,
+      "4": 70316
+    },
+    "val": {
+      "0": 2750,
+      "1": 20164,
+      "2": 17653,
+      "3": 15237,
+      "4": 10595
+    },
+    "test": {
+      "0": 1000,
+      "1": 7247,
+      "2": 6458,
+      "3": 5405,
+      "4": 4120
+    }
+  },
+  "n_trials": 100,
+  "best_params": {
+    "n_estimators": 350,
+    "max_depth": 23,
+    "min_samples_split": 6,
+    "min_samples_leaf": 4,
+    "max_features": null
+  },
+  "best_val_macro_f1": 0.8253316260836877,
+  "decoder_policy": "count",
+  "domain_metrics": {
+    "train": {
+      "capacity_violation_rate": 0.0,
+      "max_overflow_cu": 3.552713678800501e-15,
+      "loaded_gap_mean": 0.025172484459320993,
+      "loaded_gap_max": 2,
+      "episodes_matching_teacher_count_pct": 97.55447776487465,
+      "optimality_gap_loaded_pct": 0.14932001146422758,
+      "cu_gap_mean": 0.09018034018716975,
+      "cu_utilization_model_pct": 35.69489020111769,
+      "cu_utilization_teacher_pct": 36.29549305597733,
+      "deferred_model_total": 19640,
+      "deferred_teacher_total": 18903,
+      "macro_f1": 0.8074013628459878,
+      "raw_assignment_accuracy": 0.842412245440276,
+      "class_level_agreement_mean": 0.908696558525368,
+      "episodes_identical_to_teacher_pct": 62.56233349272491,
+      "confusion_matrix": [
+        [
+          12111,
+          5501,
+          1057,
+          207,
+          27
+        ],
+        [
+          6192,
+          122745,
+          7817,
+          1040,
+          180
+        ],
+        [
+          1160,
+          10285,
+          93947,
+          8138,
+          1040
+        ],
+        [
+          160,
+          1955,
+          9017,
+          83349,
+          7807
+        ],
+        [
+          17,
+          504,
+          1300,
+          6573,
+          61922
+        ]
+      ],
+      "n_episodes": 29278,
+      "n_vehicle_rows": 444051
+    },
+    "val": {
+      "capacity_violation_rate": 0.0,
+      "max_overflow_cu": 3.552713678800501e-15,
+      "loaded_gap_mean": 0.03250620347394541,
+      "loaded_gap_max": 2,
+      "episodes_matching_teacher_count_pct": 96.89826302729529,
+      "optimality_gap_loaded_pct": 0.1966958730608294,
+      "cu_gap_mean": 0.10265508684863359,
+      "cu_utilization_model_pct": 35.48786233190098,
+      "cu_utilization_teacher_pct": 36.18146731740685,
+      "deferred_model_total": 2881,
+      "deferred_teacher_total": 2750,
+      "macro_f1": 0.7956194289792039,
+      "raw_assignment_accuracy": 0.8322866308227533,
+      "class_level_agreement_mean": 0.9048110618482404,
+      "episodes_identical_to_teacher_pct": 66.45161290322581,
+      "confusion_matrix": [
+        [
+          1693,
+          834,
+          179,
+          44,
+          0
+        ],
+        [
+          895,
+          17693,
+          1409,
+          120,
+          47
+        ],
+        [
+          246,
+          1680,
+          14229,
+          1357,
+          141
+        ],
+        [
+          43,
+          392,
+          1350,
+          12260,
+          1192
+        ],
+        [
+          4,
+          73,
+          192,
+          938,
+          9388
+        ]
+      ],
+      "n_episodes": 4030,
+      "n_vehicle_rows": 66399
+    },
+    "test": {
+      "capacity_violation_rate": 0.0,
+      "max_overflow_cu": 3.552713678800501e-15,
+      "loaded_gap_mean": 0.028086218158066622,
+      "loaded_gap_max": 2,
+      "episodes_matching_teacher_count_pct": 97.25669497060746,
+      "optimality_gap_loaded_pct": 0.17027798486273793,
+      "cu_gap_mean": 0.09790986283474692,
+      "cu_utilization_model_pct": 32.56529969562679,
+      "cu_utilization_teacher_pct": 33.22367698666116,
+      "deferred_model_total": 1043,
+      "deferred_teacher_total": 1000,
+      "macro_f1": 0.8111613921474101,
+      "raw_assignment_accuracy": 0.848534874122988,
+      "class_level_agreement_mean": 0.9155368755259456,
+      "episodes_identical_to_teacher_pct": 70.99934683213586,
+      "confusion_matrix": [
+        [
+          623,
+          300,
+          66,
+          10,
+          1
+        ],
+        [
+          317,
+          6370,
+          499,
+          51,
+          10
+        ],
+        [
+          87,
+          616,
+          5383,
+          346,
+          26
+        ],
+        [
+          15,
+          96,
+          417,
+          4500,
+          377
+        ],
+        [
+          1,
+          16,
+          84,
+          335,
+          3684
+        ]
+      ],
+      "n_episodes": 1531,
+      "n_vehicle_rows": 24230
+    }
+  },
+  "greedy_baseline_val": {
+    "capacity_violation_rate": 0.0,
+    "max_overflow_cu": 1.7763568394002505e-15,
+    "loaded_gap_mean": 0.6310173697270471,
+    "loaded_gap_max": 13,
+    "episodes_matching_teacher_count_pct": 87.41935483870968,
+    "optimality_gap_loaded_pct": 4.467997635822733,
+    "cu_gap_mean": 0.004094292803968684,
+    "cu_utilization_model_pct": 36.153803594272105,
+    "cu_utilization_teacher_pct": 36.18146731740685,
+    "deferred_model_total": 5293,
+    "deferred_teacher_total": 2750,
+    "macro_f1": 0.18486315804760942,
+    "raw_assignment_accuracy": 0.2717661410563412,
+    "class_level_agreement_mean": 0.3012426012393747,
+    "episodes_identical_to_teacher_pct": 17.990074441687344,
+    "confusion_matrix": [
+      [
+        1308,
+        1218,
+        199,
+        24,
+        1
+      ],
+      [
+        3489,
+        14438,
+        1879,
+        335,
+        23
+      ],
+      [
+        430,
+        14956,
+        1979,
+        275,
+        13
+      ],
+      [
+        61,
+        13822,
+        1043,
+        291,
+        20
+      ],
+      [
+        5,
+        9980,
+        423,
+        158,
+        29
+      ]
+    ],
+    "n_episodes": 4030,
+    "n_vehicle_rows": 66399
+  },
+  "search_seconds": 12290.4,
+  "mlflow_tracking_uri": "sqlite:////home/nfiallo/vehicles/mlflow.db",
+  "mlflow_experiment": "vehicles-rf",
+  "mlflow_run_id": "3ad81603fa0e46808c41f8750133a6ee"
+}
