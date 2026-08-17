@@ -29,6 +29,7 @@ nav:
   - El sistema:
     - "Estructura del código": estructura.md
     - "Servicio de distribución (API)": api.md
+    - "Pruebas de la interfaz web": pruebas_ui.md
     - "Datos": datos.md
     - "Configuración": configuracion.md
     - "Git LFS (obligatorio)": git_lfs.md

@@ -133,6 +133,9 @@ parte del artefacto y lo aplica el propio servicio.
 
 ## Probar con manifiestos de ejemplo
 
+Para probarlos desde la interfaz web —con los pasos y el resultado esperado de
+cada caso— está la guía de [pruebas de la interfaz](pruebas_ui.md).
+
 El input del app son CSV, y la propia app los sirve: `GET
 /api/manifests/{nombre}.csv` devuelve un manifiesto de ejemplo (cabeceras
 `identificador;clase;cu;canton`, punto y coma) construido **con vehículos

@@ -69,7 +69,9 @@ just web-dev  # terminal 2: la interfaz en http://127.0.0.1:5173
 
 La puerta de calidad es `just web-check` (lint y build), que `just check`
 incluye igual que CI. Es un proyecto npm independiente (`web/package.json`):
-`just setup` instala sus dependencias junto con las de Python.
+`just setup` instala sus dependencias junto con las de Python. Como esa puerta
+sólo prueba que la interfaz **compila**, el recorrido funcional está escrito
+como guion manual en [pruebas de la interfaz web](pruebas_ui.md).
 
 ## `scripts/` — entradas de línea de comandos
 

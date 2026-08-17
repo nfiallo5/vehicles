@@ -65,7 +65,9 @@ backend de torch si no hay TensorFlow). Endpoints: `POST /api/manifest`
 milisegundos). Detalle en [`docs/api.md`](./docs/api.md).
 
 La interfaz web se sirve aparte con `just web-dev` (proxya `/api` a la API en
-`http://127.0.0.1:8000`), así que ambos arrancan en paralelo.
+`http://127.0.0.1:8000`), así que ambos arrancan en paralelo. Para probarla hay
+un guion de pruebas manuales —casos, resultados esperados y checklist— en
+[`docs/pruebas_ui.md`](./docs/pruebas_ui.md).
 
 ## Uso
 
